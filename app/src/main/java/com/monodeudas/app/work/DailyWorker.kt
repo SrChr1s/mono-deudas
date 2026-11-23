@@ -7,6 +7,7 @@ import androidx.work.WorkerParameters
 import com.monodeudas.app.data.repository.DebtRepository
 import com.monodeudas.app.data.repository.SettingsRepository
 import com.monodeudas.app.domain.dueReminders
+import com.monodeudas.app.widget.DebtsWidget
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
@@ -22,6 +23,9 @@ class DailyWorker @AssistedInject constructor(
     private val notifications: Notifications,
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
+        // El widget muestra fechas relativas ("mañana", "hace 2 días"): se redibuja todos los días.
+        DebtsWidget.refresh(applicationContext)
+
         val today = LocalDate.now()
         val settings = settingsRepository.settings.first()
         // Sin permiso o con los avisos apagados no se marca nada como enviado: si el usuario los activa

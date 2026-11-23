@@ -46,7 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -97,14 +97,14 @@ fun DebtDetailScreen(
     var confirmDelete by remember { mutableStateOf(false) }
     var paymentToDelete by remember { mutableStateOf<PaymentEntity?>(null) }
 
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val undoLabel = stringResource(R.string.undo)
     LaunchedEffect(viewModel) { viewModel.deleted.collect { onBack() } }
     LaunchedEffect(viewModel) {
         viewModel.messages.collect { message ->
             snackbar.currentSnackbarData?.dismiss()
             val result = snackbar.showSnackbar(
-                message = context.getString(message.textRes),
+                message = resources.getString(message.textRes),
                 actionLabel = if (message.undo != null) undoLabel else null,
                 duration = SnackbarDuration.Short,
             )

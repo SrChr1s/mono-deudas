@@ -84,9 +84,12 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
 
-    // Recordatorios de cobros: un worker diario con inyección de Hilt.
+    // Recordatorios de vencimientos: un worker diario con inyección de Hilt.
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
+    // Widget del home.
+    implementation(libs.androidx.glance.appwidget)
+    implementation(libs.androidx.glance.material3)
     ksp(libs.androidx.hilt.compiler)
 
     testImplementation(libs.junit)

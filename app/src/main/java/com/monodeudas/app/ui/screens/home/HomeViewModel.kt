@@ -5,12 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.monodeudas.app.data.repository.DebtRepository
 import com.monodeudas.app.data.repository.ExchangeRateRepository
 import com.monodeudas.app.data.repository.SettingsRepository
-import com.monodeudas.app.data.toSnapshot
+import com.monodeudas.app.data.summarizeActive
 import com.monodeudas.app.domain.DebtStatus
 import com.monodeudas.app.domain.HomeSummary
 import com.monodeudas.app.domain.Rates
 import com.monodeudas.app.domain.debtFreeDate
-import com.monodeudas.app.domain.summarizeDebts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -48,7 +47,7 @@ class HomeViewModel @Inject constructor(
         HomeUiState(
             mainCurrency = main,
             activeCount = active.size,
-            summary = summarizeDebts(active.mapNotNull { it.toSnapshot(today) }, Rates(main, micros), today),
+            summary = active.summarizeActive(Rates(main, micros), today),
             debtFree = debtFreeDate(active.map { it.progress(today).estimatedEnd }),
         )
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

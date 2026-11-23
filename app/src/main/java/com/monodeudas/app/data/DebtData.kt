@@ -10,6 +10,9 @@ import com.monodeudas.app.domain.DebtSnapshot
 import com.monodeudas.app.domain.DebtStatus
 import com.monodeudas.app.domain.DueEntry
 import com.monodeudas.app.domain.DueItem
+import com.monodeudas.app.domain.HomeSummary
+import com.monodeudas.app.domain.Rates
+import com.monodeudas.app.domain.summarizeDebts
 import com.monodeudas.app.domain.freeProgress
 import com.monodeudas.app.domain.installmentsProgress
 import java.time.LocalDate
@@ -59,3 +62,7 @@ fun DebtData.toSnapshot(today: LocalDate): DebtSnapshot? {
     }
     return DebtSnapshot(debt.id, debt.name, debt.type, debt.currency, progress.remainingCents, entries)
 }
+
+/** Resumen de las deudas activas (el de Inicio y el del widget). */
+fun List<DebtData>.summarizeActive(rates: Rates, today: LocalDate): HomeSummary =
+    summarizeDebts(mapNotNull { it.toSnapshot(today) }, rates, today)

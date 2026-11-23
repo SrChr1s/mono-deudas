@@ -1,6 +1,7 @@
 package com.monodeudas.app.ui.screens.debts
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
@@ -76,7 +77,7 @@ class DebtEditViewModel @Inject constructor(
         private set
 
     /** Cuotas ya pagadas de la deuda que se edita: el cronograma no puede quedar con menos. */
-    var paidCount by mutableStateOf(0)
+    var paidCount by mutableIntStateOf(0)
         private set
 
     private var original: DebtEntity? = null

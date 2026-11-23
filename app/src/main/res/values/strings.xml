@@ -93,7 +93,6 @@
     <string name="row_next_due">Vence %1$s</string>
     <string name="row_overdue">Vencida %1$s</string>
     <string name="row_installments">Cuota %1$d de %2$d</string>
-    <string name="row_remaining">Te faltan %1$s</string>
     <string name="row_paid_off_on">Saldada el %1$s</string>
     <string name="row_archived_on">Archivada el %1$s</string>
 
@@ -101,7 +100,6 @@
     <string name="new_debt">Nueva deuda</string>
     <string name="edit_debt">Editar deuda</string>
     <string name="debt_type">Tipo</string>
-    <string name="debt_mode">Cómo se paga</string>
     <string name="debt_amount">Monto de la deuda</string>
     <string name="installment_count">Cantidad de cuotas</string>
     <string name="invalid_count">Ingresá entre 1 y 600</string>
@@ -123,7 +121,6 @@
     <string name="schedule_preview">Cronograma</string>
     <string name="schedule_total">Pagás %1$s en total (intereses: %2$s)</string>
     <string name="schedule_row">Cuota %1$d · %2$s</string>
-    <string name="schedule_row_amount">%1$s · %2$s</string>
     <string name="target_date_switch">Tengo una fecha para terminar de pagarla</string>
     <string name="target_date">Fecha objetivo</string>
     <string name="target_hint">Te aviso cuando se acerque. Podés pagar cuando quieras y en los pagos que quieras.</string>
@@ -141,7 +138,6 @@
     <string name="detail_debt_free">Terminás de pagar %1$s</string>
     <plurals name="overdue_title"><item quantity="one">%1$d cuota vencida</item><item quantity="other">%1$d cuotas vencidas</item></plurals>
     <string name="overdue_message">Debés %1$s vencidos. Conviene pagarlos cuanto antes.</string>
-    <string name="next_installment">Próxima cuota</string>
     <string name="next_target">Fecha objetivo</string>
     <string name="pay">Pagar</string>
     <string name="register_payment">Registrar pago</string>
@@ -251,6 +247,16 @@
     <string name="version">Versión %1$s</string>
     <string name="about_tagline">Tus deudas, bajo control.</string>
     <string name="mascot_backup_restored">¡Todo recuperado!</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Próximo vencimiento</string>
+    <string name="widget_description">La próxima cuota a pagar y lo que vence este mes.</string>
+    <string name="widget_next">Próxima cuota</string>
+    <string name="widget_overdue">Cuota vencida</string>
+    <string name="widget_empty">Cargá tu primera deuda</string>
+    <string name="widget_all_clear">Sin vencimientos pendientes</string>
+    <string name="widget_overdue_total">Vencido: %2$s (%1$d)</string>
+    <string name="widget_this_month">Este mes: %1$s</string>
 
     <!-- Reacciones del mono -->
     <string name="mascot_debt_added">¡Anotada! Yo me encargo de avisarte.</string>
