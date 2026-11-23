@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mono Deudas</string>
+
+    <!-- Navegación -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_debts">Deudas</string>
+    <string name="nav_stats">Estadísticas</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="back">Volver</string>
+
+    <!-- Acciones comunes -->
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="accept">Aceptar</string>
+    <string name="delete">Eliminar</string>
+    <string name="undo">Deshacer</string>
+    <string name="start">Empezar</string>
+
+    <!-- Campos -->
+    <string name="amount">Monto</string>
+    <string name="invalid_amount">Ingresá un monto válido</string>
+    <string name="pick_date">Elegir fecha</string>
+
+    <!-- Frecuencia de las cuotas -->
+    <plurals name="unit_day"><item quantity="one">día</item><item quantity="other">días</item></plurals>
+    <plurals name="unit_week"><item quantity="one">semana</item><item quantity="other">semanas</item></plurals>
+    <plurals name="unit_month"><item quantity="one">mes</item><item quantity="other">meses</item></plurals>
+    <plurals name="unit_year"><item quantity="one">año</item><item quantity="other">años</item></plurals>
+    <plurals name="cycle_every_day"><item quantity="one">cada día</item><item quantity="other">cada %1$d días</item></plurals>
+    <plurals name="cycle_every_week"><item quantity="one">cada semana</item><item quantity="other">cada %1$d semanas</item></plurals>
+    <plurals name="cycle_every_month"><item quantity="one">cada mes</item><item quantity="other">cada %1$d meses</item></plurals>
+    <plurals name="cycle_every_year"><item quantity="one">cada año</item><item quantity="other">cada %1$d años</item></plurals>
+
+    <!-- Deudas -->
+    <string name="type_card">Tarjeta</string>
+    <string name="type_bank_loan">Crédito</string>
+    <string name="type_personal_loan">Préstamo</string>
+    <string name="type_mortgage">Hipoteca</string>
+    <string name="type_car">Auto</string>
+    <string name="type_store">Comercio</string>
+    <string name="type_person">Persona</string>
+    <string name="type_other">Otra</string>
+    <string name="mode_installments">Con cuotas</string>
+    <string name="mode_free">Saldo libre</string>
+    <string name="status_active">Activa</string>
+    <string name="status_paid_off">Saldada</string>
+    <string name="status_archived">Archivada</string>
+
+    <!-- Recordatorios -->
+    <string name="remind_default">Según Ajustes</string>
+    <string name="remind_same_day">El mismo día</string>
+    <plurals name="remind_days_before">
+        <item quantity="one">%1$d día antes</item>
+        <item quantity="other">%1$d días antes</item>
+    </plurals>
+
+    <!-- Gráficos -->
+    <string name="chart_average">prom.</string>
+    <string name="chart_max">Mes más alto</string>
+
+    <!-- Pantallas provisorias del esqueleto -->
+    <string name="placeholder_home">Inicio</string>
+    <string name="placeholder_debts">Tus deudas van a aparecer acá</string>
+    <string name="placeholder_stats">Estadísticas</string>
+    <string name="placeholder_settings">Ajustes</string>
+</resources>
