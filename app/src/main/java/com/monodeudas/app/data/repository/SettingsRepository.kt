@@ -32,6 +32,8 @@ data class AppSettings(
     val reminderHour: Int = 9,
 )
 
+private const val KEEP_SENT_DAYS = 60L
+
 private val Context.dataStore by preferencesDataStore(name = "settings")
 
 @Singleton
@@ -66,7 +68,8 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
      * vencimiento o del fin de prueba), así el conjunto no crece indefinidamente.
      */
     suspend fun markReminded(keys: Collection<String>, today: LocalDate) = context.dataStore.edit { prefs ->
-        val limit = today.toEpochDay()
+        // Las vencidas se avisan una sola vez: su clave se conserva un tiempo después del vencimiento.
+        val limit = today.toEpochDay() - KEEP_SENT_DAYS
         val kept = (prefs[Keys.sentReminders] ?: emptySet()).filter { (it.substringAfterLast(':').toLongOrNull() ?: 0) >= limit }
         prefs[Keys.sentReminders] = (kept + keys).toSet()
     }

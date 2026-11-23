@@ -5,8 +5,6 @@ import java.time.temporal.ChronoUnit
 
 enum class CycleUnit { DAY, WEEK, MONTH, YEAR }
 
-enum class SubStatus { ACTIVE, PAUSED, CANCELLED }
-
 /** "Cada [every] [unit]": cada 1 mes, cada 3 meses, cada 2 semanas... */
 data class Cycle(val unit: CycleUnit, val every: Int = 1) {
     init {
