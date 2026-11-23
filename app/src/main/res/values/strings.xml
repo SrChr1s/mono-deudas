@@ -59,9 +59,114 @@
     <string name="chart_average">prom.</string>
     <string name="chart_max">Mes más alto</string>
 
+    <!-- Campos -->
+    <string name="name">Nombre</string>
+    <string name="name_required">Ingresá un nombre</string>
+    <string name="creditor">Acreedor (opcional)</string>
+    <string name="currency">Moneda</string>
+    <string name="note">Nota (opcional)</string>
+    <string name="edit">Editar</string>
+    <string name="more_options">Más opciones</string>
+    <string name="remind_label">Avisarme</string>
+
+    <!-- Lista de deudas -->
+    <string name="debts_title">Deudas</string>
+    <string name="tab_active">Activas</string>
+    <string name="tab_paid_off">Saldadas</string>
+    <string name="tab_archived">Archivadas</string>
+    <string name="add_debt">Agregar deuda</string>
+    <string name="add_short">Agregar</string>
+    <string name="debts_empty_title">Sin deudas</string>
+    <string name="debts_empty_message">Agregá un crédito, una tarjeta o un préstamo con el botón +. Yo te aviso antes de cada vencimiento.</string>
+    <string name="paid_off_empty_title">Todavía no saldaste ninguna</string>
+    <string name="paid_off_empty_message">Cuando termines de pagar una deuda queda acá.</string>
+    <string name="archived_empty_title">Nada archivado</string>
+    <string name="archived_empty_message">Las deudas que archives quedan acá, fuera de tus totales.</string>
+    <string name="row_next_due">Vence %1$s</string>
+    <string name="row_overdue">Vencida %1$s</string>
+    <string name="row_installments">Cuota %1$d de %2$d</string>
+    <string name="row_remaining">Te faltan %1$s</string>
+    <string name="row_paid_off_on">Saldada el %1$s</string>
+    <string name="row_archived_on">Archivada el %1$s</string>
+
+    <!-- Alta y edición -->
+    <string name="new_debt">Nueva deuda</string>
+    <string name="edit_debt">Editar deuda</string>
+    <string name="debt_type">Tipo</string>
+    <string name="debt_mode">Cómo se paga</string>
+    <string name="debt_amount">Monto de la deuda</string>
+    <string name="installment_count">Cantidad de cuotas</string>
+    <string name="invalid_count">Ingresá entre 1 y 600</string>
+    <string name="count_below_paid">Ya pagaste %1$d: no puede haber menos</string>
+    <string name="installment_amount">Valor de la cuota</string>
+    <string name="installment_auto">Se calcula sola</string>
+    <string name="installment_hint">Dejala vacía y la calculo con el monto y la tasa. Si ya sabés cuánto es (por ejemplo en una tarjeta), escribila.</string>
+    <string name="rate_label">Tasa nominal anual en % (opcional)</string>
+    <string name="invalid_rate">Ingresá un porcentaje entre 0 y 1000</string>
+    <string name="first_due">Primer vencimiento</string>
+    <string name="frequency">Frecuencia</string>
+    <string name="cycle_weekly">Semanal</string>
+    <string name="cycle_biweekly">Quincenal</string>
+    <string name="cycle_monthly">Mensual</string>
+    <string name="cycle_quarterly">Trimestral</string>
+    <string name="cycle_every">Cada</string>
+    <string name="cycle_unit">Unidad</string>
+    <string name="invalid_every">Ingresá un número mayor a 0</string>
+    <string name="schedule_preview">Cronograma</string>
+    <string name="schedule_total">Pagás %1$s en total (intereses: %2$s)</string>
+    <string name="schedule_row">Cuota %1$d · %2$s</string>
+    <string name="schedule_row_amount">%1$s · %2$s</string>
+    <string name="target_date_switch">Tengo una fecha para terminar de pagarla</string>
+    <string name="target_date">Fecha objetivo</string>
+    <string name="target_hint">Te aviso cuando se acerque. Podés pagar cuando quieras y en los pagos que quieras.</string>
+    <string name="mode_locked_hint">El modo de pago no se puede cambiar una vez creada la deuda.</string>
+    <string name="mode_installments_hint">Un cronograma de cuotas con vencimientos: créditos, tarjetas, préstamos bancarios.</string>
+    <string name="mode_free_hint">Un saldo que bajás con pagos sueltos: ideal para una deuda con un amigo.</string>
+
+    <!-- Detalle -->
+    <string name="detail_remaining">Te falta pagar</string>
+    <string name="detail_of_total">de %1$s</string>
+    <string name="detail_paid_off">¡Deuda saldada!</string>
+    <string name="detail_installments_progress">Pagaste %1$d de %2$d cuotas</string>
+    <string name="detail_paid_so_far">Pagaste %1$s</string>
+    <string name="detail_interest">Intereses totales: %1$s</string>
+    <string name="detail_debt_free">Terminás de pagar %1$s</string>
+    <plurals name="overdue_title"><item quantity="one">%1$d cuota vencida</item><item quantity="other">%1$d cuotas vencidas</item></plurals>
+    <string name="overdue_message">Debés %1$s vencidos. Conviene pagarlos cuanto antes.</string>
+    <string name="next_installment">Próxima cuota</string>
+    <string name="next_target">Fecha objetivo</string>
+    <string name="pay">Pagar</string>
+    <string name="register_payment">Registrar pago</string>
+    <string name="installments_section">Cuotas</string>
+    <string name="payments_section">Pagos</string>
+    <string name="no_payments">Todavía no registraste pagos.</string>
+    <string name="installment_title">Cuota %1$d</string>
+    <string name="installment_paid_on">Pagada el %1$s</string>
+    <string name="installment_due">Vence %1$s</string>
+    <string name="installment_overdue">Vencida %1$s</string>
+    <string name="undo_payment">Deshacer</string>
+    <string name="delete_payment">Borrar pago</string>
+    <string name="pay_dialog_installment">Pagar cuota %1$d</string>
+    <string name="pay_dialog_free">Registrar pago</string>
+    <string name="payment_date">Fecha del pago</string>
+    <string name="mark_paid_off">Marcar como saldada</string>
+    <string name="reactivate">Reactivar</string>
+    <string name="archive">Archivar</string>
+    <string name="delete_debt_title">¿Eliminar esta deuda?</string>
+    <string name="delete_debt_message">Se borran también sus cuotas y su historial de pagos.</string>
+    <string name="delete_payment_title">¿Borrar este pago?</string>
+    <string name="delete_payment_installment_message">La cuota vuelve a quedar sin pagar.</string>
+    <string name="delete_payment_free_message">El saldo vuelve a subir.</string>
+    <string name="snack_paid">Pago registrado</string>
+    <string name="snack_debt_deleted">Deuda eliminada</string>
+
+    <!-- Reacciones del mono -->
+    <string name="mascot_debt_added">¡Anotada! Yo me encargo de avisarte.</string>
+    <string name="mascot_paid">¡Un pago menos!</string>
+    <string name="mascot_settled">¡Deuda saldada! Qué alivio.</string>
+
     <!-- Pantallas provisorias del esqueleto -->
     <string name="placeholder_home">Inicio</string>
-    <string name="placeholder_debts">Tus deudas van a aparecer acá</string>
     <string name="placeholder_stats">Estadísticas</string>
     <string name="placeholder_settings">Ajustes</string>
 </resources>

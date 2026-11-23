@@ -55,8 +55,10 @@ import com.monodeudas.app.data.MascotEventBus
 import com.monodeudas.app.domain.MonoMood
 import com.monodeudas.app.ui.components.MonoMascot
 import com.monodeudas.app.ui.screens.PlaceholderScreen
+import com.monodeudas.app.ui.screens.debts.DebtDetailScreen
+import com.monodeudas.app.ui.screens.debts.DebtEditScreen
+import com.monodeudas.app.ui.screens.debts.DebtsScreen
 import com.monodeudas.app.ui.navigation.Debts
-import com.monodeudas.app.ui.navigation.ExchangeRates
 import com.monodeudas.app.ui.navigation.Home
 import com.monodeudas.app.ui.navigation.DebtDetail
 import com.monodeudas.app.ui.navigation.DebtEdit
@@ -125,7 +127,18 @@ fun MonoApp(onboardingDone: Boolean, mascotEvents: MascotEventBus) {
                     Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_home), MonoMood.WAVE) }
                 }
                 composable<Debts> {
-                    Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_debts), MonoMood.SITTING) }
+                    Box(Modifier.padding(bottom = barHeight)) {
+                        DebtsScreen(onOpen = { navController.navigate(DebtDetail(it)) }, onAdd = { navController.navigate(DebtEdit()) })
+                    }
+                }
+                composable<DebtEdit> { DebtEditScreen(onClose = { navController.popBackStack() }) }
+                composable<DebtDetail>(
+                    deepLinks = listOf(navDeepLink<DebtDetail>(basePath = "monodeudas://debt")),
+                ) {
+                    DebtDetailScreen(
+                        onBack = { navController.popBackStack() },
+                        onEdit = { navController.navigate(DebtEdit(id = it)) },
+                    )
                 }
                 composable<Stats> {
                     Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_stats), MonoMood.ANALYZING) }

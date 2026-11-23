@@ -105,6 +105,7 @@ fun AmountField(
     isError: Boolean,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null,
+    label: String = stringResource(R.string.amount),
 ) {
     val style = MaterialTheme.typography.displaySmall.copy(
         fontWeight = FontWeight.Bold,
@@ -117,7 +118,7 @@ fun AmountField(
     val density = LocalDensity.current
     val fieldWidth = with(density) { measurer.measure(value.ifEmpty { "0" }, style, maxLines = 1, softWrap = false).size.width.toDp() } + 6.dp
     Column(modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(R.string.amount), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(Money.symbol(currency), style = style.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
             BasicTextField(
