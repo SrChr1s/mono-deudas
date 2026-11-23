@@ -55,13 +55,14 @@ import com.monodeudas.app.data.MascotEventBus
 import com.monodeudas.app.domain.MonoMood
 import com.monodeudas.app.ui.components.MonoMascot
 import com.monodeudas.app.work.DEEP_LINK_BASE
-import com.monodeudas.app.ui.screens.PlaceholderScreen
 import com.monodeudas.app.ui.screens.debts.DebtDetailScreen
 import com.monodeudas.app.ui.screens.debts.DebtEditScreen
 import com.monodeudas.app.ui.screens.debts.DebtsScreen
 import com.monodeudas.app.ui.screens.home.HomeScreen
 import com.monodeudas.app.ui.screens.onboarding.OnboardingScreen
 import com.monodeudas.app.ui.screens.settings.ExchangeRatesScreen
+import com.monodeudas.app.ui.screens.settings.SettingsScreen
+import com.monodeudas.app.ui.screens.stats.StatsScreen
 import com.monodeudas.app.ui.navigation.Debts
 import com.monodeudas.app.ui.navigation.Home
 import com.monodeudas.app.ui.navigation.DebtDetail
@@ -155,10 +156,12 @@ fun MonoApp(onboardingDone: Boolean, mascotEvents: MascotEventBus) {
                     )
                 }
                 composable<Stats> {
-                    Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_stats), MonoMood.ANALYZING) }
+                    Box(Modifier.padding(bottom = barHeight)) { StatsScreen(onOpenRates = { navController.navigate(ExchangeRates) }) }
                 }
                 composable<Settings> {
-                    Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_settings), MonoMood.THINKING) }
+                    Box(Modifier.padding(bottom = barHeight)) {
+                        SettingsScreen(onOpenRates = { navController.navigate(ExchangeRates) })
+                    }
                 }
             }
 
