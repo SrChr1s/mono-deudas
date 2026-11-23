@@ -48,6 +48,14 @@
     <string name="status_archived">Archivada</string>
 
     <!-- Recordatorios -->
+    <string name="reminder_channel_name">Vencimientos</string>
+    <string name="reminder_channel_description">Avisos de cuotas por vencer y de cuotas vencidas</string>
+    <string name="reminder_due_today">Hoy vence %1$s</string>
+    <string name="reminder_due_tomorrow">Mañana vence %1$s</string>
+    <string name="reminder_due_days">En %2$d días vence %1$s</string>
+    <string name="reminder_overdue">%1$s venció hace %2$d días</string>
+    <string name="reminder_amount">A pagar: %1$s</string>
+    <string name="reminder_overdue_amount">Tenés vencidos %1$s. Pagalo cuanto antes.</string>
     <string name="remind_default">Según Ajustes</string>
     <string name="remind_same_day">El mismo día</string>
     <plurals name="remind_days_before">
@@ -101,7 +109,7 @@
     <string name="installment_amount">Valor de la cuota</string>
     <string name="installment_auto">Se calcula sola</string>
     <string name="installment_hint">Dejala vacía y la calculo con el monto y la tasa. Si ya sabés cuánto es (por ejemplo en una tarjeta), escribila.</string>
-    <string name="rate_label">Tasa nominal anual en % (opcional)</string>
+    <string name="annual_rate_label">Tasa nominal anual en % (opcional)</string>
     <string name="invalid_rate">Ingresá un porcentaje entre 0 y 1000</string>
     <string name="first_due">Primer vencimiento</string>
     <string name="frequency">Frecuencia</string>
@@ -159,6 +167,40 @@
     <string name="delete_payment_free_message">El saldo vuelve a subir.</string>
     <string name="snack_paid">Pago registrado</string>
     <string name="snack_debt_deleted">Deuda eliminada</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">¡Hola! Soy el Mono</string>
+    <string name="onboarding_subtitle">Te ayudo a salir de deudas: cuánto debés, qué vence pronto y cuándo terminás de pagar cada una.</string>
+    <string name="onboarding_currency">Moneda principal</string>
+    <string name="onboarding_currency_hint">En esta moneda se muestran los totales. Cada deuda puede estar en otra.</string>
+    <string name="enable_reminders">Avisarme antes de cada vencimiento</string>
+    <string name="enable_reminders_hint">Te mando una notificación antes de que venza cada cuota y cuando una ya venció.</string>
+
+    <!-- Tipos de cambio -->
+    <string name="rates_title">Tipos de cambio</string>
+    <string name="rates_hint">Cargá cuánto vale cada moneda en %1$s para sumar todo en un solo total. Las deudas en %1$s no necesitan cotización.</string>
+    <string name="rate_label">1 %1$s =</string>
+    <string name="rate_invalid">Número inválido</string>
+    <string name="rates_empty">Todavía no usás otras monedas: cuando cargues una deuda en otra moneda, la cotización se pide acá.</string>
+
+    <!-- Inicio -->
+    <string name="home_title">Inicio</string>
+    <string name="home_owed">Debés en total</string>
+    <string name="home_this_month">Este mes tenés que pagar %1$s</string>
+    <string name="home_debt_free">Si pagás en fecha, terminás %1$s</string>
+    <plurals name="active_count">
+        <item quantity="one">%1$d deuda activa</item>
+        <item quantity="other">%1$d deudas activas</item>
+    </plurals>
+    <string name="missing_rate_message">Falta la cotización de %1$s: esas deudas no están sumadas en el total.</string>
+    <string name="load_rate">Cargar cotización</string>
+    <string name="overdue_section">Vencidas</string>
+    <string name="upcoming_30">Próximos 30 días</string>
+    <string name="no_upcoming">No hay vencimientos en los próximos 30 días.</string>
+    <string name="home_empty_title">Todavía no cargaste deudas</string>
+    <string name="home_empty_message">Agregá la primera y te muestro cuánto debés, qué vence pronto y cuándo terminás.</string>
+    <string name="due_row_installment">Cuota %1$d</string>
+    <string name="due_row_balance">Saldo pendiente</string>
 
     <!-- Reacciones del mono -->
     <string name="mascot_debt_added">¡Anotada! Yo me encargo de avisarte.</string>

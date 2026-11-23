@@ -54,14 +54,19 @@ import com.monodeudas.app.data.MascotEvent
 import com.monodeudas.app.data.MascotEventBus
 import com.monodeudas.app.domain.MonoMood
 import com.monodeudas.app.ui.components.MonoMascot
+import com.monodeudas.app.work.DEEP_LINK_BASE
 import com.monodeudas.app.ui.screens.PlaceholderScreen
 import com.monodeudas.app.ui.screens.debts.DebtDetailScreen
 import com.monodeudas.app.ui.screens.debts.DebtEditScreen
 import com.monodeudas.app.ui.screens.debts.DebtsScreen
+import com.monodeudas.app.ui.screens.home.HomeScreen
+import com.monodeudas.app.ui.screens.onboarding.OnboardingScreen
+import com.monodeudas.app.ui.screens.settings.ExchangeRatesScreen
 import com.monodeudas.app.ui.navigation.Debts
 import com.monodeudas.app.ui.navigation.Home
 import com.monodeudas.app.ui.navigation.DebtDetail
 import com.monodeudas.app.ui.navigation.DebtEdit
+import com.monodeudas.app.ui.navigation.ExchangeRates
 import com.monodeudas.app.ui.navigation.Onboarding
 import com.monodeudas.app.ui.navigation.Settings
 import com.monodeudas.app.ui.navigation.Stats
@@ -121,11 +126,20 @@ fun MonoApp(onboardingDone: Boolean, mascotEvents: MascotEventBus) {
                 predictivePopExitTransition = { _ -> monoPopExit() },
             ) {
                 composable<Onboarding> {
-                    PlaceholderScreen(stringResource(R.string.app_name), MonoMood.WAVE)
+                    OnboardingScreen(onFinished = {
+                        navController.navigate(Home) { popUpTo<Onboarding> { inclusive = true } }
+                    })
                 }
                 composable<Home> {
-                    Box(Modifier.padding(bottom = barHeight)) { PlaceholderScreen(stringResource(R.string.placeholder_home), MonoMood.WAVE) }
+                    Box(Modifier.padding(bottom = barHeight)) {
+                        HomeScreen(
+                            onOpenDebt = { navController.navigate(DebtDetail(it)) },
+                            onAddDebt = { navController.navigate(DebtEdit()) },
+                            onOpenRates = { navController.navigate(ExchangeRates) },
+                        )
+                    }
                 }
+                composable<ExchangeRates> { ExchangeRatesScreen(onBack = { navController.popBackStack() }) }
                 composable<Debts> {
                     Box(Modifier.padding(bottom = barHeight)) {
                         DebtsScreen(onOpen = { navController.navigate(DebtDetail(it)) }, onAdd = { navController.navigate(DebtEdit()) })
@@ -133,7 +147,7 @@ fun MonoApp(onboardingDone: Boolean, mascotEvents: MascotEventBus) {
                 }
                 composable<DebtEdit> { DebtEditScreen(onClose = { navController.popBackStack() }) }
                 composable<DebtDetail>(
-                    deepLinks = listOf(navDeepLink<DebtDetail>(basePath = "monodeudas://debt")),
+                    deepLinks = listOf(navDeepLink<DebtDetail>(basePath = DEEP_LINK_BASE)),
                 ) {
                     DebtDetailScreen(
                         onBack = { navController.popBackStack() },

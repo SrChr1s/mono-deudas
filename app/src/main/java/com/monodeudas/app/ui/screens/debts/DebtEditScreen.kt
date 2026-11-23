@@ -225,7 +225,7 @@ private fun InstallmentsSection(viewModel: DebtEditViewModel) {
         OutlinedTextField(
             value = viewModel.rateText,
             onValueChange = { viewModel.rateText = it.filterAmount() },
-            label = { Text(stringResource(R.string.rate_label)) },
+            label = { Text(stringResource(R.string.annual_rate_label)) },
             suffix = { Text("%") },
             isError = viewModel.rateError,
             supportingText = if (viewModel.rateError) ({ Text(stringResource(R.string.invalid_rate)) }) else null,
